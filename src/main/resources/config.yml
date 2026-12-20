@@ -1,0 +1,43 @@
+# Предмет определяется по item_model (из ресурспака: assets/server/items/dragon_blade.json)
+item-models:
+  - "server:dragon_blade"
+base-material: NETHERITE_SWORD
+
+# 1. Усиленный удар
+power-hit:
+  hits-needed: 4          # после стольких попаданий следующий удар усиленный
+  multiplier: 2.0         # во сколько раз больше урона
+  miss-on-block: true     # удар по блоку тоже считается промахом
+
+# 2. Энергетическое поле (ПКМ)
+field:
+  radius: 7               # радиус поля в блоках
+  delay-seconds: 2        # через сколько секунд поле наносит урон
+  damage: 8.0             # урон тем, кто остался внутри (8 = 4 сердца, броня учитывается)
+  cooldown-seconds: 20    # перезарядка (0 = без перезарядки)
+  color-start: "#C77DFF"
+  color-end: "#4B1FA8"
+
+# Название и описание (MiniMessage)
+# Подставляются: %hits% %multiplier% %radius% %delay% %damage% %cooldown%
+# Строка с %cooldown% скрывается, если перезарядка 0.
+item:
+  unbreakable: true
+  name: "<!i><b><#C77DFF>Void Blade"
+  lore:
+    - "<!i><dark_purple><st>                                  </st>"
+    - "<!i><b><gold>ЛЕГЕНДАРНОЕ ОРУЖИЕ"
+    - ""
+    - "<!i><white>Клинок, рождённый в пустоте Края."
+    - ""
+    - "<!i><#C77DFF>✦ Пассивно: <white>Усиленный удар"
+    - "<!i><white>После %hits% попаданий следующий удар"
+    - "<!i><white>наносит x%multiplier% урона."
+    - "<!i><white>Промах сбрасывает счётчик."
+    - ""
+    - "<!i><#C77DFF>✦ Способность: <white>Энергетическое поле (ПКМ)"
+    - "<!i><white>Создаёт поле радиусом %radius% блоков."
+    - "<!i><white>Через %delay% сек. наносит %damage% урона"
+    - "<!i><white>всем, кто не успел из него выбраться."
+    - "<!i><gray>Перезарядка: %cooldown% секунд"
+    - "<!i><dark_purple><st>                                  </st>"
